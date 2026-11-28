@@ -9,10 +9,20 @@ Future<void> abrirNovoLancamento(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+/// O formulário é uma ListView: itens fora da tela ainda não foram
+/// construídos, então é preciso rolar até eles antes de tocar.
+Future<void> rolarAte(WidgetTester tester, Finder alvo) async {
+  final lista = find.descendant(
+    of: find.byKey(const Key('lista-formulario-lancamento')),
+    matching: find.byType(Scrollable),
+  ).first;
+  await tester.scrollUntilVisible(alvo, 200, scrollable: lista);
+  await tester.pumpAndSettle();
+}
+
 Future<void> tocarSalvar(WidgetTester tester) async {
   final botao = find.byKey(const Key('botao-salvar-lancamento'));
-  await tester.ensureVisible(botao);
-  await tester.pumpAndSettle();
+  await rolarAte(tester, botao);
   await tester.tap(botao);
   await tester.pumpAndSettle();
 }
@@ -64,14 +74,13 @@ void main() {
     await tester.tap(find.byKey(const Key('categoria-Fornecedores')));
 
     final rateio = find.byKey(const Key('switch-rateio'));
-    await tester.ensureVisible(rateio);
-    await tester.pumpAndSettle();
+    await rolarAte(tester, rateio);
     await tester.tap(rateio);
     await tester.pumpAndSettle();
 
     // Padrão: 70% no contexto atual, 30% no outro.
     final resumo = find.byKey(const Key('resumo-rateio'));
-    await tester.ensureVisible(resumo);
+    await rolarAte(tester, resumo);
     expect(find.descendant(of: resumo, matching: find.text('R\$ 70,00')), findsOneWidget);
     expect(find.descendant(of: resumo, matching: find.text('R\$ 30,00')), findsOneWidget);
 

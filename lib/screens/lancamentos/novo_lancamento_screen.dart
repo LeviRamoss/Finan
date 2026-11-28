@@ -176,6 +176,7 @@ class _NovoLancamentoScreenState extends State<NovoLancamentoScreen> {
           child: ResponsiveCenter(
             maxWidth: 640,
             child: ListView(
+              key: const Key('lista-formulario-lancamento'),
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
               children: [
                 // 1. Contexto — mesmo lugar das outras telas (topo).
