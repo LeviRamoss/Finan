@@ -11,6 +11,10 @@ Future<void> abrirNovoLancamento(WidgetTester tester) async {
 
 /// Rola o formulário até o widget ficar na tela antes de tocar nele.
 Future<void> rolarAte(WidgetTester tester, Finder alvo) async {
+  // Fecha o teclado antes: com o campo de valor em foco, o Flutter
+  // rola de volta para mostrar o cursor.
+  FocusManager.instance.primaryFocus?.unfocus();
+  await tester.pumpAndSettle();
   await tester.ensureVisible(alvo);
   await tester.pumpAndSettle();
 }
