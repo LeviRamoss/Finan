@@ -357,7 +357,7 @@ class _NovoLancamentoScreenState extends State<NovoLancamentoScreen> {
                   const Divider(),
                   DropdownButtonFormField<String>(
                     key: const Key('campo-pago-por'),
-                    value: state.participantePorId(_pagoPor) == null ? null : _pagoPor,
+                    initialValue: state.participantePorId(_pagoPor) == null ? null : _pagoPor,
                     decoration: InputDecoration(
                       labelText: _tipo == TransactionType.despesa ? 'Quem pagou' : 'Quem recebeu',
                     ),

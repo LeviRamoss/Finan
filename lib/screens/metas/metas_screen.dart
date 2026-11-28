@@ -340,7 +340,7 @@ class _NovaMetaSheetState extends State<_NovaMetaSheet> {
               ),
               const SizedBox(height: 12),
               DropdownButtonFormField<String>(
-                value: nomes.contains(_responsavel) ? _responsavel : null,
+                initialValue: nomes.contains(_responsavel) ? _responsavel : null,
                 decoration: const InputDecoration(labelText: 'Responsável'),
                 items: [for (final n in nomes) DropdownMenuItem(value: n, child: Text(n))],
                 onChanged: (v) => setState(() => _responsavel = v),

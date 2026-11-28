@@ -10,8 +10,8 @@ A ideia central vem do Bloco 2: a separação entre os contextos já existe na c
 
 | Ferramenta | Versão usada | Como conferir |
 |---|---|---|
-| Flutter SDK | 3.22 ou superior (canal stable) | `flutter --version` |
-| Dart | vem com o Flutter (3.4+) | `dart --version` |
+| Flutter SDK | 3.35 ou superior (canal stable; testado no 3.50.1) | `flutter --version` |
+| Dart | vem com o Flutter (3.9+) | `dart --version` |
 | Git | qualquer versão recente | `git --version` |
 | Navegador Chrome **ou** emulador Android **ou** celular com depuração USB | — | `flutter devices` |
 
@@ -122,7 +122,7 @@ Gerenciamento de estado, gráficos e exportação foram feitos com recursos nati
 |---|---|
 | `Target of URI doesn't exist: package:shared_preferences...` | Rode `flutter pub get`. |
 | `No supported devices connected` | Rode `flutter devices`; para web use `flutter run -d chrome`. |
-| Erro de versão do SDK no `pub get` | Atualize o Flutter: `flutter upgrade` (precisa ser 3.22+). |
+| Erro de versão do SDK no `pub get` | Atualize o Flutter: `flutter upgrade` (precisa ser 3.35+). |
 | Quer começar do zero | No app: **Conta → Apagar**. No navegador: limpe os dados do site. No Android: limpe os dados do app. |
 
 ## 7. Limitações conhecidas (versão de protótipo)
