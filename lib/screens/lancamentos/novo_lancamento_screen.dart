@@ -104,7 +104,8 @@ class _NovoLancamentoScreenState extends State<NovoLancamentoScreen> {
     final principal = _contextoEdicao ?? state.contextoAtivo;
     setState(() => _categoriaInvalida = _categoria == null);
     final formOk = _formKey.currentState!.validate();
-    if (!formOk || _categoria == null) return;
+    final valorDigitado = Fmt.lerValor(_valor.text);
+    if (!formOk || _categoria == null || valorDigitado == null || valorDigitado <= 0) return;
     if (_rateioAtivo && (_contextoRateio == null || _contextoRateio == principal)) {
       mostrarAviso(context, 'Escolha com qual contexto dividir o valor.');
       return;
@@ -118,7 +119,7 @@ class _NovoLancamentoScreenState extends State<NovoLancamentoScreen> {
     final transacao = FinanceTransaction(
       id: widget.idEdicao ?? state.novoId('t'),
       descricao: descricao,
-      valor: Fmt.lerValor(_valor.text)!,
+      valor: valorDigitado,
       tipo: _tipo,
       categoria: _categoria!,
       data: _data,
@@ -175,9 +176,14 @@ class _NovoLancamentoScreenState extends State<NovoLancamentoScreen> {
           key: _formKey,
           child: ResponsiveCenter(
             maxWidth: 640,
-            child: ListView(
+            // SingleChildScrollView + Column (e não ListView): todos os
+            // campos ficam sempre construídos, então o Form valida todos,
+            // mesmo os que estão fora da tela.
+            child: SingleChildScrollView(
               key: const Key('lista-formulario-lancamento'),
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+              child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 // 1. Contexto — mesmo lugar das outras telas (topo).
                 if (_editando)
@@ -376,6 +382,7 @@ class _NovoLancamentoScreenState extends State<NovoLancamentoScreen> {
                   label: Text(_editando ? 'Salvar alterações' : 'Salvar lançamento'),
                 ),
               ],
+              ),
             ),
           ),
         ),
