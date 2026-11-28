@@ -9,14 +9,9 @@ Future<void> abrirNovoLancamento(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-/// O formulário é uma ListView: itens fora da tela ainda não foram
-/// construídos, então é preciso rolar até eles antes de tocar.
+/// Rola o formulário até o widget ficar na tela antes de tocar nele.
 Future<void> rolarAte(WidgetTester tester, Finder alvo) async {
-  final lista = find.descendant(
-    of: find.byKey(const Key('lista-formulario-lancamento')),
-    matching: find.byType(Scrollable),
-  ).first;
-  await tester.scrollUntilVisible(alvo, 200, scrollable: lista);
+  await tester.ensureVisible(alvo);
   await tester.pumpAndSettle();
 }
 
