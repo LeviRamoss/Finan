@@ -259,8 +259,11 @@ class _CartaoSaldo extends StatelessWidget {
             children: [
               Icon(ctx.icon, color: scheme.onPrimary, size: 18),
               const SizedBox(width: 6),
-              Text('Saldo do contexto ${ctx.label}',
-                  style: TextStyle(color: scheme.onPrimary.withAlpha(220))),
+              Flexible(
+                child: Text('Saldo do contexto ${ctx.label}',
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: scheme.onPrimary.withAlpha(220))),
+              ),
             ],
           ),
           const SizedBox(height: 8),

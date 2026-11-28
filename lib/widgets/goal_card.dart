@@ -89,7 +89,7 @@ class _Info extends StatelessWidget {
       children: [
         Icon(icone, size: 16, color: cor),
         const SizedBox(width: 4),
-        Text(texto, style: TextStyle(color: cor, fontSize: 13)),
+        Flexible(child: Text(texto, style: TextStyle(color: cor, fontSize: 13))),
       ],
     );
   }

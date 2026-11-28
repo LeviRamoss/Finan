@@ -90,8 +90,11 @@ class _Marca extends StatelessWidget {
             decoration: BoxDecoration(color: c.color, borderRadius: BorderRadius.circular(4)),
           ),
         const SizedBox(width: 8),
-        Text('Contexto Finanças',
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+        Flexible(
+          child: Text('Contexto Finanças',
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+        ),
       ],
     );
   }

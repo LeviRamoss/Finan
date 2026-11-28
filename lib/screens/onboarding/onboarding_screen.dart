@@ -91,7 +91,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            p.visual,
+                            FittedBox(fit: BoxFit.scaleDown, child: p.visual),
                             const SizedBox(height: 40),
                             Text(
                               p.titulo,
