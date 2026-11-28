@@ -27,15 +27,15 @@ class HistoricoScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Histórico mensal'),
-        bottom: const PreferredSize(
-          preferredSize: Size.fromHeight(64),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(64),
           child: Padding(
-            padding: EdgeInsets.fromLTRB(16, 4, 16, 12),
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
             child: Align(
               alignment: Alignment.topCenter,
               child: ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: 560),
-                child: ContextSelector(),
+                constraints: const BoxConstraints(maxWidth: 560),
+                child: const ContextSelector(),
               ),
             ),
           ),
