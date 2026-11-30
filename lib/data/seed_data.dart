@@ -21,8 +21,8 @@ class SeedData {
 
   factory SeedData.gerar({required String nomeUsuario, required DateTime agora}) {
     final participantes = [
-      Participant(id: idUsuario, nome: nomeUsuario, renda: 6500),
-      Participant(id: idParceiro, nome: 'Lucas', renda: 4000),
+      Participant(id: idUsuario, nome: nomeUsuario, renda: 2400),
+      Participant(id: idParceiro, nome: 'Lucas', renda: 2100),
     ];
 
     final transacoes = <FinanceTransaction>[];
@@ -70,53 +70,53 @@ class SeedData {
       DateTime dia(int d) => DateTime(agora.year, agora.month - i, d, 10);
 
       // Empresa (MEI): receita irregular por projeto.
-      add(descricao: 'Projeto de identidade visual', valor: variar(3800, i, 1),
+      add(descricao: 'Projeto de identidade visual', valor: variar(2200, i, 1),
           tipo: receita, categoria: 'Serviços', data: dia(3), contexto: empresa);
       if (i.isEven) {
-        add(descricao: 'Landing page para cliente', valor: variar(2200, i, 2),
+        add(descricao: 'Landing page para cliente', valor: variar(1200, i, 2),
             tipo: receita, categoria: 'Serviços', data: dia(18), contexto: empresa);
       }
-      add(descricao: 'DAS MEI', valor: 75.90, tipo: despesa,
+      add(descricao: 'DAS MEI', valor: 86.05, tipo: despesa,
           categoria: 'Impostos', data: dia(20), contexto: empresa);
-      add(descricao: 'Assinatura de software de design', valor: 119.00,
+      add(descricao: 'Assinatura de software de design', valor: 89.00,
           tipo: despesa, categoria: 'Fornecedores', data: dia(8), contexto: empresa);
-      add(descricao: 'Internet (uso misto)', valor: 150.00, tipo: despesa,
+      add(descricao: 'Internet (uso misto)', valor: 120.00, tipo: despesa,
           categoria: 'Fornecedores', data: dia(10), contexto: empresa,
           rateio: pessoal, percentual: 70);
-      add(descricao: 'Pró-labore', valor: 3500.00, tipo: despesa,
+      add(descricao: 'Pró-labore', valor: 1800.00, tipo: despesa,
           categoria: 'Outros', data: dia(5), contexto: empresa);
 
       // Pessoal.
-      add(descricao: 'Pró-labore recebido', valor: 3500.00, tipo: receita,
+      add(descricao: 'Pró-labore recebido', valor: 1800.00, tipo: receita,
           categoria: 'Pró-labore', data: dia(5), contexto: pessoal);
-      add(descricao: 'Academia', valor: 119.90, tipo: despesa,
+      add(descricao: 'Academia', valor: 89.90, tipo: despesa,
           categoria: 'Saúde', data: dia(6), contexto: pessoal);
-      add(descricao: 'Transporte por aplicativo', valor: variar(210, i, 3),
+      add(descricao: 'Transporte por aplicativo', valor: variar(140, i, 3),
           tipo: despesa, categoria: 'Transporte', data: dia(14), contexto: pessoal);
-      add(descricao: 'Cinema e restaurante', valor: variar(180, i, 4),
+      add(descricao: 'Cinema e restaurante', valor: variar(120, i, 4),
           tipo: despesa, categoria: 'Lazer', data: dia(22), contexto: pessoal);
       if (i % 3 == 0) {
-        add(descricao: 'Curso online', valor: 197.00, tipo: despesa,
+        add(descricao: 'Curso online', valor: 79.90, tipo: despesa,
             categoria: 'Educação', data: dia(12), contexto: pessoal);
       }
-      add(descricao: 'Transferência para a casa', valor: 1800.00, tipo: despesa,
+      add(descricao: 'Transferência para a casa', valor: 1000.00, tipo: despesa,
           categoria: 'Moradia', data: dia(7), contexto: pessoal);
 
       // Família (orçamento conjunto).
-      add(descricao: 'Aporte de ${participantes[0].nome}', valor: 1800.00,
+      add(descricao: 'Aporte de ${participantes[0].nome}', valor: 1000.00,
           tipo: receita, categoria: 'Outros', data: dia(7), contexto: familia,
           pagoPor: idUsuario);
-      add(descricao: 'Aporte de Lucas', valor: 1600.00, tipo: receita,
+      add(descricao: 'Aporte de Lucas', valor: 900.00, tipo: receita,
           categoria: 'Outros', data: dia(7), contexto: familia, pagoPor: idParceiro);
-      add(descricao: 'Aluguel', valor: 2100.00, tipo: despesa,
+      add(descricao: 'Aluguel', valor: 950.00, tipo: despesa,
           categoria: 'Moradia', data: dia(10), contexto: familia, pagoPor: idUsuario);
-      add(descricao: 'Mercado do mês', valor: variar(920, i, 5), tipo: despesa,
+      add(descricao: 'Mercado do mês', valor: variar(620, i, 5), tipo: despesa,
           categoria: 'Alimentação', data: dia(12), contexto: familia,
           pagoPor: idParceiro);
-      add(descricao: 'Conta de luz', valor: variar(210, i, 6), tipo: despesa,
+      add(descricao: 'Conta de luz', valor: variar(140, i, 6), tipo: despesa,
           categoria: 'Moradia', data: dia(15), contexto: familia,
           pagoPor: idUsuario);
-      add(descricao: 'Passeio de fim de semana', valor: variar(260, i, 7),
+      add(descricao: 'Passeio de fim de semana', valor: variar(110, i, 7),
           tipo: despesa, categoria: 'Lazer', data: dia(24), contexto: familia,
           pagoPor: idParceiro);
     }
@@ -125,16 +125,16 @@ class SeedData {
 
     final metas = [
       Goal(id: 'seed-meta-1', contexto: pessoal, titulo: 'Reserva de emergência',
-          valorAlvo: 12000, valorAtual: 4800, prazo: emMeses(10),
+          valorAlvo: 5000, valorAtual: 1200, prazo: emMeses(10),
           responsavel: participantes[0].nome),
       Goal(id: 'seed-meta-2', contexto: empresa, titulo: 'Notebook novo para trabalho',
-          valorAlvo: 7500, valorAtual: 2100, prazo: emMeses(6),
+          valorAlvo: 3500, valorAtual: 800, prazo: emMeses(9),
           responsavel: participantes[0].nome),
       Goal(id: 'seed-meta-3', contexto: familia, titulo: 'Viagem de férias',
-          valorAlvo: 9000, valorAtual: 3500, prazo: emMeses(8),
+          valorAlvo: 3000, valorAtual: 900, prazo: emMeses(8),
           responsavel: 'Lucas'),
       Goal(id: 'seed-meta-4', contexto: familia, titulo: 'Troca do sofá',
-          valorAlvo: 3200, valorAtual: 800, prazo: emMeses(5),
+          valorAlvo: 1800, valorAtual: 400, prazo: emMeses(5),
           responsavel: participantes[0].nome),
     ];
 
