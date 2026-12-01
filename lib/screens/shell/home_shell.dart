@@ -24,8 +24,12 @@ class HomeShell extends StatefulWidget {
 }
 
 class _Aba {
-  const _Aba(this.titulo, this.icone, this.iconeSelecionado);
+  const _Aba(this.titulo, this.icone, this.iconeSelecionado, [String? rotuloCurto])
+      : rotuloCurto = rotuloCurto ?? titulo;
   final String titulo;
+
+  /// Nome na barra inferior do celular, onde cada aba tem só ~75 px.
+  final String rotuloCurto;
   final IconData icone;
   final IconData iconeSelecionado;
 }
@@ -35,7 +39,7 @@ class _HomeShellState extends State<HomeShell> {
 
   static const _abas = [
     _Aba('Painel', Icons.dashboard_outlined, Icons.dashboard),
-    _Aba('Lançamentos', Icons.receipt_long_outlined, Icons.receipt_long),
+    _Aba('Lançamentos', Icons.receipt_long_outlined, Icons.receipt_long, 'Extrato'),
     _Aba('Metas', Icons.flag_outlined, Icons.flag),
     _Aba('Relatórios', Icons.insert_chart_outlined, Icons.insert_chart),
     _Aba('Conta', Icons.settings_outlined, Icons.settings),
@@ -132,7 +136,7 @@ class _HomeShellState extends State<HomeShell> {
                   NavigationDestination(
                     icon: Icon(a.icone),
                     selectedIcon: Icon(a.iconeSelecionado),
-                    label: a.titulo,
+                    label: a.rotuloCurto,
                   ),
               ],
             ),

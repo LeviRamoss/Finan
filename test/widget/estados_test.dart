@@ -90,7 +90,7 @@ void main() {
     expect(find.byKey(const Key('painel-vazio')), findsOneWidget);
 
     final nav = find.byKey(const Key('nav-inferior'));
-    await tester.tap(find.descendant(of: nav, matching: find.text('Lançamentos')));
+    await tester.tap(find.descendant(of: nav, matching: find.text('Extrato')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('lancamentos-vazio')), findsOneWidget);
 

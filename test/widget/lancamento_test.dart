@@ -99,7 +99,7 @@ void main() {
     await abrirApp(tester, state);
 
     final nav = find.byKey(const Key('nav-inferior'));
-    await tester.tap(find.descendant(of: nav, matching: find.text('Lançamentos')));
+    await tester.tap(find.descendant(of: nav, matching: find.text('Extrato')));
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byKey(const Key('campo-busca')), 'academia');
