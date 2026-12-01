@@ -34,6 +34,17 @@ void main() {
     expect(s.transacoes.every((t) => !t.data.isAfter(agora)), isTrue);
   });
 
+  test('no dia 1º do mês os dados de exemplo já têm movimento no mês atual', () async {
+    final primeiroDia = DateTime(2026, 12, 1, 8);
+    final s = AppState(storage: MemoryStorage(), relogio: () => primeiroDia);
+    await s.carregar();
+    await s.cadastrar(nome: 'Marina', email: 'm@m.com', senha: '123456');
+    final doMes = s.transacoes.where(
+        (t) => t.data.year == 2026 && t.data.month == 12);
+    expect(doMes, isNotEmpty);
+    expect(s.transacoes.every((t) => !t.data.isAfter(primeiroDia)), isTrue);
+  });
+
   test('cadastro sem dados de exemplo começa vazio', () async {
     final s = await novoEstado(MemoryStorage());
     await s.cadastrar(nome: 'Rafael', email: 'r@r.com', senha: '123456', comDadosDeExemplo: false);

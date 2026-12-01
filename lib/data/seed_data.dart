@@ -67,7 +67,11 @@ class SeedData {
     const familia = FinanceContext.familia;
 
     for (var i = 5; i >= 0; i--) {
-      DateTime dia(int d) => DateTime(agora.year, agora.month - i, d, 10);
+      // No mês atual, lançamentos de dias que ainda não chegaram vão para
+      // hoje. Assim o painel nunca abre zerado (por exemplo, no dia 1º).
+      DateTime dia(int d) => i == 0
+          ? DateTime(agora.year, agora.month, d > agora.day ? agora.day : d)
+          : DateTime(agora.year, agora.month - i, d, 10);
 
       // Empresa (MEI): receita irregular por projeto.
       add(descricao: 'Projeto de identidade visual', valor: variar(2200, i, 1),
